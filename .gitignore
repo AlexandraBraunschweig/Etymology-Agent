@@ -1,0 +1,11 @@
+# Data (large files + Neo4j database with password hash)
+data/
+
+# Python virtual environment
+.venv/
+
+# Environment secrets
+.env
+
+# macOS metadata
+.DS_Store
