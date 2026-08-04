@@ -1,0 +1,8 @@
+# Runtime dependencies for the Streamlit app
+streamlit>=1.50
+neo4j>=5.20
+openai>=1.40
+python-dotenv>=1.0
+
+# Only needed for prepare_data.py (the one-off CSV -> nodes/edges conversion)
+pandas>=2.2
