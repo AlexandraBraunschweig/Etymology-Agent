@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🌍 Etymology Graph Explorer
+# Etymology Graph Explorer
 
-**Trace any word back through 2.4 million entries — and let a local LLM tell you its story.**
+**Trace any word back through 2.4 million entries, and let a local LLM tell you its story.**
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.50+-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
@@ -19,7 +19,7 @@ where it came from, which words in other languages are its relatives, and how it
 is put together. A model running on your own machine then reads those raw
 connections back to you as a short piece of prose.
 
-No API keys, no cloud calls — the database and the language model both run
+No API keys, no cloud calls: the database and the language model both run
 locally.
 
 ![The Etymology Graph Explorer tracing the English word "word"](docs/screenshots/overview.png)
@@ -30,10 +30,10 @@ locally.
 
 | | |
 | --- | --- |
-| 📖 **The story** | A local Llama model turns the raw graph edges into readable prose — streamed as it writes. |
-| 🕸️ **Word map** | The word and its neighbours drawn as a graph, every arrow readable as a sentence: **A → B** means *A comes from B*. |
-| 🔤 **Relatives** | Every connection grouped by what it means — where it came from, its relatives, how it is built. Click any word to trace *it* next. |
-| 🧾 **Raw data** | The underlying rows, downloadable as JSON. |
+| **The story** | A local Llama model turns the raw graph edges into readable prose, streamed as it writes. |
+| **Word map** | The word and its neighbours drawn as a graph, every arrow readable as a sentence: **A → B** means *A comes from B*. |
+| **Relatives** | Every connection grouped by what it means: where it came from, its relatives, how it is built. Click any word to trace *it* next. |
+| **Raw data** | The underlying rows, downloadable as JSON. |
 
 ### The word map
 
@@ -45,7 +45,7 @@ left. Purple is ancestry, green is kinship.
 ### Relatives
 
 The same connections as cards, grouped by what they mean. Every word is a
-button — click one and you are tracing that word instead.
+button. Click one and you are tracing that word instead.
 
 ![The Relatives tab, with connections grouped into labelled cards](docs/screenshots/relatives.png)
 
@@ -62,9 +62,9 @@ flowchart LR
 ```
 
 1. Every word in the dataset is a `Word` node carrying its `text` and `language`.
-2. Every etymological link is a typed relationship — `borrowed_from`,
+2. Every etymological link is a typed relationship: `borrowed_from`,
    `cognate_of`, `compound_of`, and 24 others.
-3. Picking a word pulls its edges out of Neo4j, and those edges — nothing else —
+3. Picking a word pulls its edges out of Neo4j. Those edges, and nothing else,
    are what the model is given to write from.
 
 ## What is in the graph
@@ -81,16 +81,16 @@ colours in the app mean:
 
 | Family | Examples | Meaning |
 | --- | --- | --- |
-| 🌱 **Where it came from** | `inherited_from`, `borrowed_from`, `calque_of` | The word's ancestry |
-| 🔗 **Relatives** | `cognate_of`, `doublet_with` | Words that share a history |
-| 🧩 **How it is built** | `compound_of`, `has_suffix`, `blend_of` | The word's internal structure |
+| **Where it came from** | `inherited_from`, `borrowed_from`, `calque_of` | The word's ancestry |
+| **Relatives** | `cognate_of`, `doublet_with` | Words that share a history |
+| **How it is built** | `compound_of`, `has_suffix`, `blend_of` | The word's internal structure |
 
 ## Quick start
 
 ### Prerequisites
 
 - **Python 3.11+**
-- **Docker** — for Neo4j
+- **Docker**, for Neo4j
 - **[Ollama](https://ollama.com/)** with a model pulled:
   ```bash
   ollama pull llama3.2
@@ -173,7 +173,7 @@ Neo4j builds its indexes in the background; after that, lookups are instant.
 
 ```
 .
-├── app.py               # Streamlit UI — layout, tabs, state
+├── app.py               # Streamlit UI: layout, tabs, state
 ├── prepare_data.py      # one-off: raw dump → nodes.csv + edges.csv
 ├── etymology/
 │   ├── config.py        # settings from the environment
@@ -196,7 +196,7 @@ borrowing.
 **Connections are sampled, not truncated.** A common word can have hundreds of
 edges, most of them compounds. Taking the first *n* would bury its ancestry
 under a pile of derivatives, so the query caps how many edges each relationship
-type may contribute and orders the types by family — origins first, spelling
+type may contribute and orders the types by family, origins first and spelling
 last. That single change took *word* from 4 kinds of connection to 10.
 
 **The model only ever sees the data.** No web lookups, no memory of the word;
@@ -205,22 +205,22 @@ graph is thin, the explanation says so.
 
 ## Troubleshooting
 
-**"Could not reach Neo4j"** — check the container is up (`docker ps`), and that
+**"Could not reach Neo4j":** check the container is up (`docker ps`), and that
 `NEO4J_PASSWORD` in `.env` matches the password you set on it.
 
-**"Ollama is not reachable"** — start it with `ollama serve` and confirm the
+**"Ollama is not reachable":** start it with `ollama serve` and confirm the
 model is pulled (`ollama list`). The graph, map and relatives all still work
 without it; only the written story needs the model.
 
-**Neo4j starts but the graph is empty** — the import step has not run, or the
+**Neo4j starts but the graph is empty:** the import step has not run, or the
 container is bind-mounting a different folder than the one you imported into.
 `docker inspect <container> --format '{{json .Mounts}}'` shows what it is
 actually using.
 
-**Searches feel slow** — the app creates its indexes on first connect and Neo4j
+**Searches feel slow:** the app creates its indexes on first connect and Neo4j
 fills them in the background. Give it a minute on a fresh import.
 
-**`bad interpreter` after moving the project** — a virtualenv stores absolute
+**`bad interpreter` after moving the project:** a virtualenv stores absolute
 paths, so renaming the folder breaks its scripts. Delete `.venv` and recreate
 it.
 
@@ -229,6 +229,6 @@ it.
 Word relationships come from
 [droher/etymology-db](https://github.com/droher/etymology-db), a structured
 extraction of Wiktionary's etymology sections. Wiktionary's content is
-CC BY-SA — see that repository for the exact terms covering the dataset.
+CC BY-SA; see that repository for the exact terms covering the dataset.
 
 The code in this repository is MIT licensed; see [LICENSE](LICENSE).
